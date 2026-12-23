@@ -1,7 +1,8 @@
 ---
 layout: home
 title: skycmd
-titleTemplate: Tiny decision models in the browser
+titleTemplate: ':title: tiny decision models that run in the browser'
+description: 'Models from 143 KB to 20.7 MB that choose an answer instead of writing text: end of speech, tool choice, small games. Try them in your browser, failures included.'
 
 hero:
   name: skycmd

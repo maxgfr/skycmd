@@ -11,6 +11,25 @@ function pageUrl(relativePath: string): string {
   return SITE_URL + relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '.html')
 }
 
+/** What the project is, for search engines: on the home page only. */
+function structuredData(description: string): string {
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'skycmd',
+    url: SITE_URL,
+    description,
+    image: SITE_URL + 'og.png',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Any',
+    inLanguage: ['en'],
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    sameAs: 'https://github.com/maxgfr/skycmd',
+    author: { '@type': 'Person', name: 'Maxime Golfier', url: 'https://maxgfr.fr/' },
+  }).replace(/</g, '\\u003c')
+}
+
 /** VitePress writes the description into `<meta name="description">` without escaping quotes. */
 function safeQuotes(text: string): string {
   return text.replace(/"([^"]*)"/g, '\u201c$1\u201d').replace(/"/g, '\u201d')
@@ -121,7 +140,7 @@ export default defineConfig({
   transformHead({ pageData, title, description }) {
     if (pageData.isNotFound) return []
     const url = pageUrl(pageData.relativePath)
-    const image = SITE_URL + 'og-image.png'
+    const image = SITE_URL + 'og.png'
     const head: HeadConfig[] = [
       ['link', { rel: 'canonical', href: url }],
       ['meta', { property: 'og:type', content: pageData.relativePath === 'index.md' ? 'website' : 'article' }],
@@ -132,12 +151,15 @@ export default defineConfig({
       ['meta', { property: 'og:image', content: image }],
       ['meta', { property: 'og:image:width', content: '1200' }],
       ['meta', { property: 'og:image:height', content: '630' }],
-      ['meta', { property: 'og:image:alt', content: 'skycmd: tiny decision models, trained on one laptop, run in your browser through WebAssembly.' }],
+      ['meta', { property: 'og:image:alt', content: 'skycmd: tiny decision models that run in your browser' }],
       ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
       ['meta', { name: 'twitter:title', content: title }],
       ['meta', { name: 'twitter:description', content: description }],
       ['meta', { name: 'twitter:image', content: image }],
     ]
+    if (pageData.relativePath === 'index.md') {
+      head.push(['script', { type: 'application/ld+json' }, structuredData(description)])
+    }
     return head
   },
   themeConfig: {
