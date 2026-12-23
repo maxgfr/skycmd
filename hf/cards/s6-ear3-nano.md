@@ -91,7 +91,7 @@ v3 keeps v2's graph, front end, rung and GGUF keys, and changes only the trainin
   eot-bench at each pause's start (17,934 cuts) were reproduced before any v3 score was read.
 
 - **Code:** [github.com/maxgfr/skycmd](https://github.com/maxgfr/skycmd) (100 % Rust for the model and the engine; the model is `sky_infer::turn`, the front end `crates/sky-infer/src/audio.rs`; the run `scripts/train-turn3.sh`)
-- **Demo:** the [Space](https://huggingface.co/spaces/{{USER}}/s6-ear3-nano), the same microphone demo as v2's, on this file; the site's [Listen page](https://maxgfr.github.io/skycmd/ear/) keeps v2.
+- **Demo:** the [Space](https://huggingface.co/spaces/{{USER}}/s6-ear3-nano), the same microphone demo as v2's, on this file; the site's [Listen page](https://skycmd.maxgfr.fr/ear/) keeps v2.
 {{LINKS}}
 
 ## The gate, as read

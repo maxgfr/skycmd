@@ -52,7 +52,7 @@ datasets:
 > Bengali (0.7950). It is a student of Smart Turn: it cannot be better than its teacher's
 > labels. Most of its test set is synthetic speech. The official test set is partly in-sample
 > for the design choices, though never for the weights. **Try it with your microphone** on the
-> site's [Listen page](https://maxgfr.github.io/skycmd/ear/) or in the
+> site's [Listen page](https://skycmd.maxgfr.fr/ear/) or in the
 > [Space](https://huggingface.co/spaces/{{USER}}/s6-ear2-nano); the demo runs a fallback timer
 > next to the model, for the reason above ([How to use it](#how-to-use-it)).
 
@@ -72,7 +72,7 @@ job: 40 log-mel bands plus 3 prosody channels (log f0, voicing, energy) per 10 m
 trained for 240 working minutes on one Apple M5 as a student of Smart Turn v3.2, once, seed 1.
 
 - **Demo:** in the browser, with the microphone or a self-test without one: the site's
-  [Listen page](https://maxgfr.github.io/skycmd/ear/) and the Space
+  [Listen page](https://skycmd.maxgfr.fr/ear/) and the Space
   [{{USER}}/s6-ear2-nano](https://huggingface.co/spaces/{{USER}}/s6-ear2-nano). The owner checked the
   microphone path on the site in Chrome on 17/11/2026; Safari, and the microphone inside the Hugging
   Face frame, were not checked. How the demo decides is in [How to use it](#how-to-use-it).
@@ -87,11 +87,11 @@ silence after at least 150 ms of speech, ask the model; answer at or above τ₈
 every 200 ms while the pause lasts; end the turn after 2,500 ms of silence whatever the model
 says, because on real conversations, at τ₈₅, it answers "finished" on only 0.5253 of the real ends
 of turn. Call `reset()` when a turn ends. The whole policy as the Listen demo runs it, with code
-for the browser, Deno and Node: [Use it for real](https://maxgfr.github.io/skycmd/use/#end-of-turn).
+for the browser, Deno and Node: [Use it for real](https://skycmd.maxgfr.fr/use/#end-of-turn).
 
 ```js
-import init, { TurnDetector } from 'https://maxgfr.github.io/skycmd/lib/sky_infer.js'
-const SITE = 'https://maxgfr.github.io/skycmd'
+import init, { TurnDetector } from 'https://skycmd.maxgfr.fr/lib/sky_infer.js'
+const SITE = 'https://skycmd.maxgfr.fr'
 await init({ module_or_path: `${SITE}/lib/sky_infer_bg.wasm` })
 const det = new TurnDetector(new Uint8Array(await (await fetch(`${SITE}/models/s6-ear2-nano.gguf`)).arrayBuffer()))
 det.push(frame)                                // every 10 ms frame: Float32Array, 16 kHz mono
@@ -208,7 +208,7 @@ END recall on validation), else keep listening; a fallback timer ends the turn a
 silence (Pipecat's `SmartTurnParams.stop_secs`); if speech resumes, the turn's audio is kept and
 the model runs again at the next pause.
 
-**How the demo decides** (the [Listen page](https://maxgfr.github.io/skycmd/ear/) and the
+**How the demo decides** (the [Listen page](https://skycmd.maxgfr.fr/ear/) and the
 [Space](https://huggingface.co/spaces/{{USER}}/s6-ear2-nano) run the same code). An energy VAD
 over 10 ms frames finds the speech and the pauses; the model is asked once after 0.2 s of silence
 following speech, then again every 0.2 s while the pause lasts; it answers "finished" at or above

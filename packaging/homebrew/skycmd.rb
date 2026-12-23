@@ -7,7 +7,7 @@
 #   brew install maxgfr/tap/skycmd
 class Skycmd < Formula
   desc "Tiny System One decision models (GGUF): CLI and /v1/systemone HTTP server"
-  homepage "https://maxgfr.github.io/skycmd/"
+  homepage "https://skycmd.maxgfr.fr/"
   version "@VERSION@"
   license "Apache-2.0"
 

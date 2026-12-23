@@ -53,7 +53,7 @@ validation, and the gate was read once on fresh files.
 
 - **Demo:** [huggingface.co/spaces/{{USER}}/s6-route](https://huggingface.co/spaces/{{USER}}/s6-route)
   (your own tool list and request, in the browser), and the
-  [Router page](https://maxgfr.github.io/skycmd/router/) of the project site
+  [Router page](https://skycmd.maxgfr.fr/router/) of the project site
 - **Code:** [github.com/maxgfr/skycmd](https://github.com/maxgfr/skycmd) (100 % Rust; the router
   is `crates/sky-web/src/router.rs` and `crates/sky-infer/src/embed.rs`)
 {{LINKS}}
@@ -62,11 +62,11 @@ validation, and the gate was read once on fresh files.
 
 For a tool list written at run time, **when the tools have distinctive names and are of familiar
 kinds** (lights, weather, email…), and you want "none" and "ask the user". The code, the
-decision rule and the comparison with BM25: [Use it for real](https://maxgfr.github.io/skycmd/use/#tool-routing).
+decision rule and the comparison with BM25: [Use it for real](https://skycmd.maxgfr.fr/use/#tool-routing).
 
 ```js
-import init, { ToolRouter } from 'https://maxgfr.github.io/skycmd/pkg/sky_web.js'
-const SITE = 'https://maxgfr.github.io/skycmd'
+import init, { ToolRouter } from 'https://skycmd.maxgfr.fr/pkg/sky_web.js'
+const SITE = 'https://skycmd.maxgfr.fr'
 await init({ module_or_path: `${SITE}/pkg/sky_web_bg.wasm` })
 const bytes = async (f) => new Uint8Array(await (await fetch(`${SITE}/models/${f}`)).arrayBuffer())
 const router = new ToolRouter(await bytes('s6-route-nano.gguf'), await bytes('s6-route-embed.gguf'))

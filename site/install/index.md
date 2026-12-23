@@ -16,7 +16,7 @@ call them, and which files fit a real project.
 
 | where | package | s1 (`modern-bert`) | s2 and s3 (`skycmd-s2`) |
 |---|---|:-:|:-:|
-| browser, Deno | `https://maxgfr.github.io/skycmd/lib/skycmd.js` | yes | yes |
+| browser, Deno | `https://skycmd.maxgfr.fr/lib/skycmd.js` | yes | yes |
 | Node >= 18, Bun | `packages/skycmd-js`, built from source | yes | yes |
 | Python >= 3.9 | `crates/sky-py`, built from source | yes | yes |
 | command line, HTTP server | `skycmd` binary, built from source with cargo | yes | yes |
@@ -34,17 +34,17 @@ and numbers are in [docs/compat.md](https://github.com/maxgfr/skycmd/blob/main/d
 
 | model | architecture | parameters | file | runs in |
 |---|---|---:|---|---|
-| **s3-pico** (default) | s3, ternary | 0.45M | [s3-pico.gguf](https://maxgfr.github.io/skycmd/models/s3-pico.gguf) (251 KB) | skycmd engine only |
-| s1-pico | s1, f16 | 0.2M | [s1-pico.gguf](https://maxgfr.github.io/skycmd/models/s1-pico.gguf) (545 KB) | skycmd engine, llama.cpp, wllama |
-| s2-nano | s2, ternary | 1.5M | [s2-nano.gguf](https://maxgfr.github.io/skycmd/models/s2-nano.gguf) (702 KB) | skycmd engine only |
-| s2-nano-doom | s2, ternary | 1.5M | [s2-nano-doom.gguf](https://maxgfr.github.io/skycmd/models/s2-nano-doom.gguf) (702 KB) | skycmd engine only |
-| s4-micro (experimental) | s2, ternary | 5.6M | [s4-micro.gguf](https://maxgfr.github.io/skycmd/models/s4-micro.gguf) (2.4 MB) | skycmd engine only |
-| s5-lite | iso, q8_0 | 17M | [s5-lite.gguf](https://maxgfr.github.io/skycmd/models/s5-lite.gguf) (20.7 MB) | skycmd engine only |
-| s6-nano (games and free-text questions) | s6, ternary, full depth | 1.5M | [s6-nano.gguf](https://maxgfr.github.io/skycmd/models/s6-nano.gguf) (715 KB) | skycmd engine only |
-| s6-micro (games and free-text questions; second version, passed its gate on a second look after v1 failed, see [results](/results/#s6-micro-v2-passed-on-a-second-look)) | s6, ternary, full depth | 5.6M | [s6-micro.gguf](https://maxgfr.github.io/skycmd/models/s6-micro.gguf) (2.4 MB) | skycmd engine only |
-| s6-secrets-pico (secret detection on its synthetic bench, its four questions only; not a scanner: it flags 59.8% of clean real files at p ≥ 0.9, see [results](/results/#s6-secrets-real-text)) | s6, ternary, full depth | 445K | [s6-secrets-pico.gguf](https://maxgfr.github.io/skycmd/models/s6-secrets-pico.gguf) (250 KB) | skycmd engine only |
-| s6-route (a tool from a run-time list; two files fused, passed its gate on fresh slates with a system defined after v2's test was read; it needs distinctive tool names, see [results](/results/#s6-route-passed)) | the s6-route-nano file and potion-base-2M packed to 4 bits (MIT), `ToolRouter` | 5.6M + a static embedding | [s6-route-nano.gguf](https://maxgfr.github.io/skycmd/models/s6-route-nano.gguf) (2.4 MB) and [s6-route-embed.gguf](https://maxgfr.github.io/skycmd/models/s6-route-embed.gguf) (1.3 MB) | skycmd engine only (`ToolRouter` in WASM, `sky-route fuse` natively) |
-| s6-ear2-nano (end of turn from the last 4 s of audio; passed its gate, and weaker on real conversations, see [results](/results/#s6-ear2-nano-passed)) | `skycmd-turn`, ternary | 1.3M | [s6-ear2-nano.gguf](https://maxgfr.github.io/skycmd/models/s6-ear2-nano.gguf) (632 KB) | skycmd engine only (`TurnDetector` in WASM, `sky-turn` natively) |
+| **s3-pico** (default) | s3, ternary | 0.45M | [s3-pico.gguf](https://skycmd.maxgfr.fr/models/s3-pico.gguf) (251 KB) | skycmd engine only |
+| s1-pico | s1, f16 | 0.2M | [s1-pico.gguf](https://skycmd.maxgfr.fr/models/s1-pico.gguf) (545 KB) | skycmd engine, llama.cpp, wllama |
+| s2-nano | s2, ternary | 1.5M | [s2-nano.gguf](https://skycmd.maxgfr.fr/models/s2-nano.gguf) (702 KB) | skycmd engine only |
+| s2-nano-doom | s2, ternary | 1.5M | [s2-nano-doom.gguf](https://skycmd.maxgfr.fr/models/s2-nano-doom.gguf) (702 KB) | skycmd engine only |
+| s4-micro (experimental) | s2, ternary | 5.6M | [s4-micro.gguf](https://skycmd.maxgfr.fr/models/s4-micro.gguf) (2.4 MB) | skycmd engine only |
+| s5-lite | iso, q8_0 | 17M | [s5-lite.gguf](https://skycmd.maxgfr.fr/models/s5-lite.gguf) (20.7 MB) | skycmd engine only |
+| s6-nano (games and free-text questions) | s6, ternary, full depth | 1.5M | [s6-nano.gguf](https://skycmd.maxgfr.fr/models/s6-nano.gguf) (715 KB) | skycmd engine only |
+| s6-micro (games and free-text questions; second version, passed its gate on a second look after v1 failed, see [results](/results/#s6-micro-v2-passed-on-a-second-look)) | s6, ternary, full depth | 5.6M | [s6-micro.gguf](https://skycmd.maxgfr.fr/models/s6-micro.gguf) (2.4 MB) | skycmd engine only |
+| s6-secrets-pico (secret detection on its synthetic bench, its four questions only; not a scanner: it flags 59.8% of clean real files at p ≥ 0.9, see [results](/results/#s6-secrets-real-text)) | s6, ternary, full depth | 445K | [s6-secrets-pico.gguf](https://skycmd.maxgfr.fr/models/s6-secrets-pico.gguf) (250 KB) | skycmd engine only |
+| s6-route (a tool from a run-time list; two files fused, passed its gate on fresh slates with a system defined after v2's test was read; it needs distinctive tool names, see [results](/results/#s6-route-passed)) | the s6-route-nano file and potion-base-2M packed to 4 bits (MIT), `ToolRouter` | 5.6M + a static embedding | [s6-route-nano.gguf](https://skycmd.maxgfr.fr/models/s6-route-nano.gguf) (2.4 MB) and [s6-route-embed.gguf](https://skycmd.maxgfr.fr/models/s6-route-embed.gguf) (1.3 MB) | skycmd engine only (`ToolRouter` in WASM, `sky-route fuse` natively) |
+| s6-ear2-nano (end of turn from the last 4 s of audio; passed its gate, and weaker on real conversations, see [results](/results/#s6-ear2-nano-passed)) | `skycmd-turn`, ternary | 1.3M | [s6-ear2-nano.gguf](https://skycmd.maxgfr.fr/models/s6-ear2-nano.gguf) (632 KB) | skycmd engine only (`TurnDetector` in WASM, `sky-turn` natively) |
 
 Every model is also on Hugging Face with its model card and a demo Space that runs in the browser:
 [s6-route](https://huggingface.co/maxgfr/s6-route), [s6-ear2-nano](https://huggingface.co/maxgfr/s6-ear2-nano), [s6-nano](https://huggingface.co/maxgfr/s6-nano), [s6-micro](https://huggingface.co/maxgfr/s6-micro), [s6-secrets-pico](https://huggingface.co/maxgfr/s6-secrets-pico), [s5-lite](https://huggingface.co/maxgfr/s5-lite), [s4-micro](https://huggingface.co/maxgfr/s4-micro),
@@ -57,15 +57,15 @@ verdicts do not change, and each card opens with the failure and its numbers:
 
 | model | result | parameters | file | runs in |
 |---|---|---:|---|---|
-| s6-micro-v1 (games and free-text questions; the first version of s6-micro) | failed its calibration guard: ECE 0.0821 against 0.08 (0.547 on `typed_decisions_bench`) | 5,587,201 | [s6-micro-v1.gguf](https://maxgfr.github.io/skycmd/models/s6-micro-v1.gguf) (2.4 MB) | skycmd engine only |
-| s6-ear-nano (audio: end of turn, keywords) | failed three of its four gates: end of turn 0.5681 against 0.9263 for Smart Turn v3.2 | 1,532,449 | [s6-ear-nano.gguf](https://maxgfr.github.io/skycmd/models/s6-ear-nano.gguf) (899 KB) | skycmd engine only (`decideAudio`) |
-| s6-ear3-nano (s6-ear v3: end of turn, v2's graph trained again on real conversations) | failed E1, E2 and E3: on eot-bench 0.2 s into each pause, AUC 0.7197 against v2's 0.7448 (at least +0.02 asked); Smart Turn's clips 0.8978 (A1 holds); designed after v2's eot-bench reading, its label cross-check amended after a look at five training sessions (disclosed) | 1,306,178 | [s6-ear3-nano.gguf](https://maxgfr.github.io/skycmd/models/s6-ear3-nano.gguf) (632 KB) | skycmd engine only (`TurnDetector` in WASM, `sky-turn` natively) |
-| s6-cast-pico (forecasting) | failed: nGMASE 0.9471 (bar 0.838), nWQL 0.6646 (bar 0.587) on GIFT-Eval | 369,792 | [s6-cast-pico.gguf](https://maxgfr.github.io/skycmd/models/s6-cast-pico.gguf) (143 KB) | skycmd engine only (`Forecaster`) |
-| s6-cast2-pico (forecasting, v2) | failed: nGMASE 0.8847 (bar 0.838), nWQL 0.6190 (bar 0.587) on GIFT-Eval | 377,568 | [s6-cast2-pico.gguf](https://maxgfr.github.io/skycmd/models/s6-cast2-pico.gguf) (149 KB) | skycmd engine only (`Forecaster`) |
-| s6-secrets-verify-pico (one rule candidate in its context) | failed G1 on its every-repository reading: line F1 0.8561 against 0.7332 + 0.15; the six other gates held | 445,345 | [s6-secrets-verify-pico.gguf](https://maxgfr.github.io/skycmd/models/s6-secrets-verify-pico.gguf) (250 KB) | skycmd engine only |
-| s6-route-nano (a tool from a run-time list, with a BM25 line in its state) | failed G1 against BM25 (0.8395 against 0.8500 on tools never seen in training) and G4 (38.9 ms per request in WASM against 2 ms) | 5,587,201 | [s6-route-nano.gguf](https://maxgfr.github.io/skycmd/models/s6-route-nano.gguf) (2.4 MB) | skycmd engine only |
-| s6-route7-nano (s6-route v7: the same pair, its model part trained again on rebuilt data) | failed G1 against BM25 on fresh tools of a new family (0.5610 against 0.5675), G2, G3 (ECE 0.1845 against 0.05) and G6 (0.1969 with the request hidden, against at most 0.1929) | 5,587,201 + a static embedding | [s6-route7-nano.gguf](https://maxgfr.github.io/skycmd/models/s6-route7-nano.gguf) (2.4 MB) and [s6-route7-embed.gguf](https://maxgfr.github.io/skycmd/models/s6-route7-embed.gguf) (1.3 MB) | skycmd engine only (`ToolRouter`) |
-| s6-sleep3-nano (s6-nano with a fast-weight memory) | failed H1 (sleep +0.0030 [−0.0010, +0.0068], a lower bound above 0 asked) and H2 (Flappy 15.87 against 71.05 for its control); its memory is used (`recall` +0.2452 over the control) | 1,611,505 | [s6-sleep3-nano.gguf](https://maxgfr.github.io/skycmd/models/s6-sleep3-nano.gguf) (752 KB) and its control [s6-sleep3-nano-control.gguf](https://maxgfr.github.io/skycmd/models/s6-sleep3-nano-control.gguf) (715 KB) | skycmd engine only |
+| s6-micro-v1 (games and free-text questions; the first version of s6-micro) | failed its calibration guard: ECE 0.0821 against 0.08 (0.547 on `typed_decisions_bench`) | 5,587,201 | [s6-micro-v1.gguf](https://skycmd.maxgfr.fr/models/s6-micro-v1.gguf) (2.4 MB) | skycmd engine only |
+| s6-ear-nano (audio: end of turn, keywords) | failed three of its four gates: end of turn 0.5681 against 0.9263 for Smart Turn v3.2 | 1,532,449 | [s6-ear-nano.gguf](https://skycmd.maxgfr.fr/models/s6-ear-nano.gguf) (899 KB) | skycmd engine only (`decideAudio`) |
+| s6-ear3-nano (s6-ear v3: end of turn, v2's graph trained again on real conversations) | failed E1, E2 and E3: on eot-bench 0.2 s into each pause, AUC 0.7197 against v2's 0.7448 (at least +0.02 asked); Smart Turn's clips 0.8978 (A1 holds); designed after v2's eot-bench reading, its label cross-check amended after a look at five training sessions (disclosed) | 1,306,178 | [s6-ear3-nano.gguf](https://skycmd.maxgfr.fr/models/s6-ear3-nano.gguf) (632 KB) | skycmd engine only (`TurnDetector` in WASM, `sky-turn` natively) |
+| s6-cast-pico (forecasting) | failed: nGMASE 0.9471 (bar 0.838), nWQL 0.6646 (bar 0.587) on GIFT-Eval | 369,792 | [s6-cast-pico.gguf](https://skycmd.maxgfr.fr/models/s6-cast-pico.gguf) (143 KB) | skycmd engine only (`Forecaster`) |
+| s6-cast2-pico (forecasting, v2) | failed: nGMASE 0.8847 (bar 0.838), nWQL 0.6190 (bar 0.587) on GIFT-Eval | 377,568 | [s6-cast2-pico.gguf](https://skycmd.maxgfr.fr/models/s6-cast2-pico.gguf) (149 KB) | skycmd engine only (`Forecaster`) |
+| s6-secrets-verify-pico (one rule candidate in its context) | failed G1 on its every-repository reading: line F1 0.8561 against 0.7332 + 0.15; the six other gates held | 445,345 | [s6-secrets-verify-pico.gguf](https://skycmd.maxgfr.fr/models/s6-secrets-verify-pico.gguf) (250 KB) | skycmd engine only |
+| s6-route-nano (a tool from a run-time list, with a BM25 line in its state) | failed G1 against BM25 (0.8395 against 0.8500 on tools never seen in training) and G4 (38.9 ms per request in WASM against 2 ms) | 5,587,201 | [s6-route-nano.gguf](https://skycmd.maxgfr.fr/models/s6-route-nano.gguf) (2.4 MB) | skycmd engine only |
+| s6-route7-nano (s6-route v7: the same pair, its model part trained again on rebuilt data) | failed G1 against BM25 on fresh tools of a new family (0.5610 against 0.5675), G2, G3 (ECE 0.1845 against 0.05) and G6 (0.1969 with the request hidden, against at most 0.1929) | 5,587,201 + a static embedding | [s6-route7-nano.gguf](https://skycmd.maxgfr.fr/models/s6-route7-nano.gguf) (2.4 MB) and [s6-route7-embed.gguf](https://skycmd.maxgfr.fr/models/s6-route7-embed.gguf) (1.3 MB) | skycmd engine only (`ToolRouter`) |
+| s6-sleep3-nano (s6-nano with a fast-weight memory) | failed H1 (sleep +0.0030 [−0.0010, +0.0068], a lower bound above 0 asked) and H2 (Flappy 15.87 against 71.05 for its control); its memory is used (`recall` +0.2452 over the control) | 1,611,505 | [s6-sleep3-nano.gguf](https://skycmd.maxgfr.fr/models/s6-sleep3-nano.gguf) (752 KB) and its control [s6-sleep3-nano-control.gguf](https://skycmd.maxgfr.fr/models/s6-sleep3-nano-control.gguf) (715 KB) | skycmd engine only |
 
 On Hugging Face, each with a demo Space (every published model gets a Space, failed gates
 included: owner's decision of 17/11/2026): [s6-micro-v1](https://huggingface.co/maxgfr/s6-micro-v1),
@@ -85,15 +85,15 @@ Next to s6-cast-pico and s6-cast2-pico, the [Forecast](/forecast/) page runs two
 
 | model | runs in | file | license |
 |---|---|---|---|
-| TinyCast (146K params, ported to Rust) | skycmd engine (`Forecaster`) | [tinycast.gguf](https://maxgfr.github.io/skycmd/models/ref/tinycast.gguf) (596 KB) | Apache-2.0 ([notice](https://maxgfr.github.io/skycmd/models/ref/TINYCAST-NOTICE.txt)) |
-| Timestral-5M (Mistral AI, exported to ONNX) | onnxruntime-web | [timestral-5m.onnx](https://maxgfr.github.io/skycmd/models/ref/timestral-5m.onnx) (21.3 MB) | Modified MIT ([license](https://maxgfr.github.io/skycmd/models/ref/TIMESTRAL-LICENSE.txt)) |
+| TinyCast (146K params, ported to Rust) | skycmd engine (`Forecaster`) | [tinycast.gguf](https://skycmd.maxgfr.fr/models/ref/tinycast.gguf) (596 KB) | Apache-2.0 ([notice](https://skycmd.maxgfr.fr/models/ref/TINYCAST-NOTICE.txt)) |
+| Timestral-5M (Mistral AI, exported to ONNX) | onnxruntime-web | [timestral-5m.onnx](https://skycmd.maxgfr.fr/models/ref/timestral-5m.onnx) (21.3 MB) | Modified MIT ([license](https://skycmd.maxgfr.fr/models/ref/TIMESTRAL-LICENSE.txt)) |
 
 s3-pico plays the four games of the [Play](/play/) page at the oracle's level
 ([chapter 21](/tutorial/21-s3-recursive-tiny)).
 
 ```sh
-curl -LO https://maxgfr.github.io/skycmd/models/s3-pico.gguf
-curl -LO https://maxgfr.github.io/skycmd/models/s1-pico.gguf   # for llama.cpp or wllama
+curl -LO https://skycmd.maxgfr.fr/models/s3-pico.gguf
+curl -LO https://skycmd.maxgfr.fr/models/s1-pico.gguf   # for llama.cpp or wllama
 ```
 
 ## The request
@@ -172,9 +172,9 @@ No install and no bundler: import the module from this site. The WebAssembly eng
 
 ```html
 <script type="module">
-  import SkyCmd from "https://maxgfr.github.io/skycmd/lib/skycmd.js";
+  import SkyCmd from "https://skycmd.maxgfr.fr/lib/skycmd.js";
 
-  const model = await SkyCmd.load("https://maxgfr.github.io/skycmd/models/s3-pico.gguf");
+  const model = await SkyCmd.load("https://skycmd.maxgfr.fr/models/s3-pico.gguf");
   const r = model.decide({
     state: "vy 0 dx 36 up 9 dn 7 nxt 10 alt 32",
     questions: {
@@ -214,7 +214,7 @@ Deno imports the browser module directly:
 
 ```js
 // deno run --allow-read --allow-net main.js
-import SkyCmd from "https://maxgfr.github.io/skycmd/lib/skycmd.js";
+import SkyCmd from "https://skycmd.maxgfr.fr/lib/skycmd.js";
 
 const model = await SkyCmd.load("./s3-pico.gguf");
 const r = model.decide({
@@ -347,7 +347,7 @@ the CPU; measured on the s1-pico checkpoint published before the DAgger rounds, 
 import { Wllama } from "@wllama/wllama";
 
 const wllama = new Wllama({ default: "/path/to/@wllama/wllama/esm/wasm/wllama.wasm" });
-await wllama.loadModelFromUrl("https://maxgfr.github.io/skycmd/models/s1-pico.gguf", {
+await wllama.loadModelFromUrl("https://skycmd.maxgfr.fr/models/s1-pico.gguf", {
   n_gpu_layers: 0,
   n_ctx: 256,
 });

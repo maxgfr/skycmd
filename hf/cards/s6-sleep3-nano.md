@@ -46,7 +46,7 @@ no decision is asked (*Do Language Models Need Sleep?*, arXiv 2605.26099); N = 1
 N = 1 is what the pre-registered rule chose. It is the third version of s6-sleep, and the first to
 reach a test reading.
 
-- **Demo:** the [Memory page](https://maxgfr.github.io/skycmd/memory/) of the project site and the
+- **Demo:** the [Memory page](https://skycmd.maxgfr.fr/memory/) of the project site and the
   Space [{{USER}}/s6-sleep3-nano](https://huggingface.co/spaces/{{USER}}/s6-sleep3-nano) play
   `recall` episodes in the browser with this file and its control, with the memory on or zeroed,
   and put 200 episodes next to the test reading. The pre-registration's demo was conditioned on

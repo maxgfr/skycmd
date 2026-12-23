@@ -42,4 +42,4 @@ m.decide_raw("choice", "Which input keeps the drone flying?",
 API) and returns the response as a dict. `decide_json` takes and returns JSON text. Calls release
 the GIL and a `Model` can be shared between threads.
 
-Models: <https://maxgfr.github.io/skycmd/install/>. License: Apache-2.0.
+Models: <https://skycmd.maxgfr.fr/install/>. License: Apache-2.0.

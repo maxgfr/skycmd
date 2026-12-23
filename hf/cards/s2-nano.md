@@ -28,7 +28,7 @@ the first exit confident enough.
 
 - **Demo:** [huggingface.co/spaces/{{USER}}/s2-nano](https://huggingface.co/spaces/{{USER}}/s2-nano)
 - **Code:** [github.com/maxgfr/skycmd](https://github.com/maxgfr/skycmd) (100 % Rust)
-- **Story:** [chapter 19, the s2 architecture](https://maxgfr.github.io/skycmd/tutorial/19-s2-architecture)
+- **Story:** [chapter 19, the s2 architecture](https://skycmd.maxgfr.fr/tutorial/19-s2-architecture)
 {{LINKS}}
 
 ## Results (closed loop, `sky-arena`, 30 episodes per game, seed 7)
@@ -62,7 +62,7 @@ cargo install --git https://github.com/maxgfr/skycmd sky-serve
 skycmd decide --model s2-nano.gguf --request req.json --pretty
 ```
 
-Request format: [install guide](https://maxgfr.github.io/skycmd/install/).
+Request format: [install guide](https://skycmd.maxgfr.fr/install/).
 
 ## Training
 

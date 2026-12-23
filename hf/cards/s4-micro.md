@@ -33,7 +33,7 @@ interface.
 
 - **Demo:** [huggingface.co/spaces/{{USER}}/s4-micro](https://huggingface.co/spaces/{{USER}}/s4-micro)
 - **Code:** [github.com/maxgfr/skycmd](https://github.com/maxgfr/skycmd)
-- **Story:** [chapter 22](https://maxgfr.github.io/skycmd/tutorial/22-s4-generic-decisions)
+- **Story:** [chapter 22](https://skycmd.maxgfr.fr/tutorial/22-s4-generic-decisions)
 {{LINKS}}
 
 ## Architecture
@@ -73,7 +73,7 @@ skycmd decide --model s4-micro.gguf --request req.json --pretty
 ```
 
 The request format is the System One format described in the
-[install guide](https://maxgfr.github.io/skycmd/install/).
+[install guide](https://skycmd.maxgfr.fr/install/).
 
 ## Training
 

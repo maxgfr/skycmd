@@ -39,7 +39,7 @@ tags:
 **What it is good for:** the skycmd games and the typed questions of the demos, not free-text
 questions in a product: answering each question with its most common training answer scores
 0.4815, against 0.4805 for this model. For the models that fit a real project (end of turn, tool
-routing), see [Use it for real](https://maxgfr.github.io/skycmd/use/).
+routing), see [Use it for real](https://skycmd.maxgfr.fr/use/).
 
 **One 715 KB ternary model for four games and for typed questions in free text.** 1,486,225
 parameters. It reads a state as text and answers typed questions (`choice`, `score`, `noul`) with
@@ -127,7 +127,7 @@ cargo install --git https://github.com/maxgfr/skycmd sky-serve
 skycmd decide --model s6-nano.gguf --request req.json --pretty
 ```
 
-Request format and bindings: [install guide](https://maxgfr.github.io/skycmd/install/).
+Request format and bindings: [install guide](https://skycmd.maxgfr.fr/install/).
 
 ## Training
 

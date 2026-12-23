@@ -31,7 +31,7 @@ first-person shooter on a grid drawn with [Freedoom](https://github.com/freedoom
 
 - **Demo:** [huggingface.co/spaces/{{USER}}/s2-nano-doom](https://huggingface.co/spaces/{{USER}}/s2-nano-doom)
 - **Code:** [github.com/maxgfr/skycmd](https://github.com/maxgfr/skycmd) (100 % Rust)
-- **Story:** [chapter 18, a Doom-like shooter](https://maxgfr.github.io/skycmd/tutorial/18-doom)
+- **Story:** [chapter 18, a Doom-like shooter](https://skycmd.maxgfr.fr/tutorial/18-doom)
 {{LINKS}}
 
 ## Results (closed loop, `sky-arena`, 50 episodes per game, seed 7)
@@ -53,7 +53,7 @@ cargo install --git https://github.com/maxgfr/skycmd sky-serve
 skycmd decide --model s2-nano-doom.gguf --request req.json --pretty
 ```
 
-Request format: [install guide](https://maxgfr.github.io/skycmd/install/).
+Request format: [install guide](https://skycmd.maxgfr.fr/install/).
 
 ## Training
 

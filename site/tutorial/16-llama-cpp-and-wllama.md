@@ -228,7 +228,7 @@ wllama is a WebAssembly build of llama.cpp for browsers. `docs/compat.md` (d) dr
 ```js
 import { Wllama } from "@wllama/wllama";
 const w = new Wllama({ default: "/node_modules/@wllama/wllama/esm/wasm/wllama.wasm" });
-await w.loadModelFromUrl("https://maxgfr.github.io/skycmd/models/s1-pico.gguf", { n_gpu_layers: 0, n_ctx: 256 });
+await w.loadModelFromUrl("https://skycmd.maxgfr.fr/models/s1-pico.gguf", { n_gpu_layers: 0, n_ctx: 256 });
 const r = await w.createSystemOne({ state: "...", questions: { ... } });
 ```
 

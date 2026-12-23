@@ -236,7 +236,7 @@ const step = JSON.parse(game.step_ai(engine));   // or game.step_oracle() withou
 const view = JSON.parse(game.snapshot());
 ```
 
-The snippet is the doc comment of `crates/sky-web/src/lib.rs`; any GGUF on the site (s1, s2 or s3) loads the same way. On the deployed site, every URL must carry the GitHub Pages base path `/skycmd/`; chapter 17 covers this. A human player calls `game.step_human(key)` with one of `game.action_keys()` (`""` holds), and the reflex applies to humans too.
+The snippet is the doc comment of `crates/sky-web/src/lib.rs`; any GGUF on the site (s1, s2 or s3) loads the same way. On a site served from a folder, as a fork on GitHub Pages is, every URL must carry that base path; chapter 17 covers this. A human player calls `game.step_human(key)` with one of `game.action_keys()` (`""` holds), and the reflex applies to humans too.
 
 ## Testing without a browser
 

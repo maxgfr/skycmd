@@ -25,7 +25,7 @@ type Manifest = { name: string; bytes: number; task?: string; gate?: 'passed' | 
 type SpaceEntry = { model?: string; space_name?: string; kind: string; extra_models?: string[]; space?: boolean; tagline: string; notes?: string[]; proofs?: boolean; game?: string }
 const manifest: Manifest[] = JSON.parse(readFileSync(join(site, 'public/models/manifest.json'), 'utf8'))
 const entries: SpaceEntry[] = JSON.parse(readFileSync(join(repo, 'hf/spaces.json'), 'utf8'))
-const SITE = 'https://maxgfr.github.io/skycmd'
+const SITE = 'https://skycmd.maxgfr.fr'
 
 /** What scripts/hf-publish.py puts in the global Space's `space.json` for one model's Space
  * (`space_config`, and the models and address of that Space). */

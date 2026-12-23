@@ -149,7 +149,7 @@ class Hub(unittest.TestCase):
         self.assertTrue(readme.startswith("---\ntitle: skycmd\n"))
         self.assertIn("\nsdk: static\napp_file: index.html\n", readme)
         self.assertIn("models:\n" + "".join(f"  - maxgfr/{s['model']}\n" for s in hp.model_spaces(SPACES)) + "datasets:\n", readme)
-        self.assertIn(f"Technical report: [maxgfr.github.io/skycmd/paper]({hp.REPORT})", readme)
+        self.assertIn(f"Technical report: [skycmd.maxgfr.fr/paper]({hp.REPORT})", readme)
         body = readme.split("\n---\n", 1)[1]
         self.assertEqual(body.split("\n\n")[0], "\n# skycmd")
         self.assertEqual(body.split("\n\n")[1], HUB["tagline"])
@@ -242,7 +242,7 @@ class ModelCards(unittest.TestCase):
             self.assertEqual(fm.get("datasets", []), want, m)
             # the links every card gives, in the same words
             for line in ("- **All results, failures included:** [results page](",
-                         f"- **Technical report:** [maxgfr.github.io/skycmd/paper]({hp.REPORT})",
+                         f"- **Technical report:** [skycmd.maxgfr.fr/paper]({hp.REPORT})",
                          "- **Pre-registration:** ",
                          "- **Every demo, with its verdict:** [the skycmd Space](https://huggingface.co/spaces/maxgfr/skycmd)"):
                 self.assertEqual(body.count(line), 1, (m, line))

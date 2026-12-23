@@ -29,7 +29,7 @@ also runs in llama.cpp (`/v1/systemone`) and wllama.
 
 - **Demo:** [huggingface.co/spaces/{{USER}}/s1-pico](https://huggingface.co/spaces/{{USER}}/s1-pico)
 - **Code:** [github.com/maxgfr/skycmd](https://github.com/maxgfr/skycmd) (100 % Rust)
-- **Story:** [chapter 20, what DAgger taught us](https://maxgfr.github.io/skycmd/tutorial/20-dagger-lessons)
+- **Story:** [chapter 20, what DAgger taught us](https://skycmd.maxgfr.fr/tutorial/20-dagger-lessons)
 {{LINKS}}
 
 ## Results (closed loop, `sky-arena`, 30 episodes per game, seed 7)
@@ -61,7 +61,7 @@ cargo install --git https://github.com/maxgfr/skycmd sky-serve
 skycmd decide --model s1-pico.gguf --request req.json --pretty
 ```
 
-Request format: [install guide](https://maxgfr.github.io/skycmd/install/) (the body of
+Request format: [install guide](https://skycmd.maxgfr.fr/install/) (the body of
 `POST /v1/systemone`).
 
 ## Training

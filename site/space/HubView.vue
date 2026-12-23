@@ -26,7 +26,7 @@ const SpaceView = defineAsyncComponent({
   delay: 0,
 })
 
-const SITE = 'https://maxgfr.github.io/skycmd'
+const SITE = 'https://skycmd.maxgfr.fr'
 const groups = computed(() => hubGroups(props.cfg.spaces, CATALOGUE, GROUPS))
 const universe = computed(() => hubModels(props.cfg.spaces))
 /** The Space whose demo is open; null: the list. */

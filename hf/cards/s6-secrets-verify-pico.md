@@ -59,7 +59,7 @@ The design, rules first and a learned judge of each candidate, is not new: it is
 adds is its size (249,984 bytes) and a comparison on 221 CredData test repositories it never trained
 on.
 
-- **Demo:** on the site at [/secrets-verify/](https://maxgfr.github.io/skycmd/secrets-verify/) and as
+- **Demo:** on the site at [/secrets-verify/](https://skycmd.maxgfr.fr/secrets-verify/) and as
   the Space [{{USER}}/s6-secrets-verify-pico](https://huggingface.co/spaces/{{USER}}/s6-secrets-verify-pico)
   (every published model gets a Space, owner's decision of 17/11/2026). It proposes candidates with a
   simplified one-rule proposer, not secretgate's engine, and sends the filter flags as false, so it
@@ -84,7 +84,7 @@ secretgate verifier off
 What that option costs (on 8,825 clean real files, a redaction in 0.46% of them without a path
 and 0.27% with one; at most about 1.25 s added to a hook) is on
 [secretgate's verifier page](https://github.com/maxgfr/secretgate/blob/main/docs/verifier.md).
-Which skycmd files fit a real project: [Use it for real](https://maxgfr.github.io/skycmd/use/#secrets).
+Which skycmd files fit a real project: [Use it for real](https://skycmd.maxgfr.fr/use/#secrets).
 
 ## The seven gates, as read
 

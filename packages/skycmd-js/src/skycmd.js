@@ -1,7 +1,7 @@
 // skycmd: tiny System One decision models (GGUF) in the browser, Node >= 18, Deno and Bun.
 //
 //   import SkyCmd from "skycmd";
-//   const model = await SkyCmd.load("https://maxgfr.github.io/skycmd/models/s1-pico.gguf");
+//   const model = await SkyCmd.load("https://skycmd.maxgfr.fr/models/s1-pico.gguf");
 //   const r = model.decide({ state: "alt 12 vy -3", questions: { ... } }); // POST /v1/systemone body
 //
 // No bundler needed: the WebAssembly engine (sky_infer_bg.wasm) is loaded next to this file.

@@ -13,7 +13,7 @@ npm run build && npm pack     # not on npm yet: build from this folder (Rust + w
 ```js
 import SkyCmd from "skycmd";
 
-const model = await SkyCmd.load("https://maxgfr.github.io/skycmd/models/s1-pico.gguf");
+const model = await SkyCmd.load("https://skycmd.maxgfr.fr/models/s1-pico.gguf");
 const r = model.decide({
   state: "vy 0 dx 36 up 9 dn 7 nxt 10 alt 32",
   questions: {
@@ -39,8 +39,8 @@ Without npm, import it straight from the project site:
 
 ```html
 <script type="module">
-  import SkyCmd from "https://maxgfr.github.io/skycmd/lib/skycmd.js";
-  const model = await SkyCmd.load("https://maxgfr.github.io/skycmd/models/s1-pico.gguf");
+  import SkyCmd from "https://skycmd.maxgfr.fr/lib/skycmd.js";
+  const model = await SkyCmd.load("https://skycmd.maxgfr.fr/models/s1-pico.gguf");
 </script>
 ```
 
@@ -56,5 +56,5 @@ Without npm, import it straight from the project site:
 - `model.scores(...)`: same, before the temperature. `model.info`, `model.name`, `model.nParams`,
   `model.free()`.
 
-Types are in `skycmd.d.ts`. Install guide: <https://maxgfr.github.io/skycmd/install/>.
+Types are in `skycmd.d.ts`. Install guide: <https://skycmd.maxgfr.fr/install/>.
 License: Apache-2.0.

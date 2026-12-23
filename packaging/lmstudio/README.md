@@ -18,7 +18,7 @@ steps below are therefore only useful to keep the files in your LM Studio librar
 ## Import an s1 model
 
 ```sh
-curl -LO https://maxgfr.github.io/skycmd/models/s1-pico.gguf
+curl -LO https://skycmd.maxgfr.fr/models/s1-pico.gguf
 lms import --copy --user-repo skycmd/s1-pico s1-pico.gguf
 lms ls
 ```
@@ -43,4 +43,4 @@ curl -s http://127.0.0.1:8080/v1/systemone -H 'Content-Type: application/json' -
 }'
 ```
 
-Install guide: <https://maxgfr.github.io/skycmd/install/>.
+Install guide: <https://skycmd.maxgfr.fr/install/>.

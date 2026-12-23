@@ -19,8 +19,8 @@ classifiers = [
 dynamic = ["version"]
 
 [project.urls]
-Homepage = "https://maxgfr.github.io/skycmd/"
-Documentation = "https://maxgfr.github.io/skycmd/install/"
+Homepage = "https://skycmd.maxgfr.fr/"
+Documentation = "https://skycmd.maxgfr.fr/install/"
 Repository = "https://github.com/maxgfr/skycmd"
 
 [tool.maturin]

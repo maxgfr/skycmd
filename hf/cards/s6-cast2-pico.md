@@ -45,7 +45,7 @@ working minutes of training instead of 480.
 
 - **Demo:** [huggingface.co/spaces/{{USER}}/s6-cast2-pico](https://huggingface.co/spaces/{{USER}}/s6-cast2-pico)
   (next to TinyCast and the seasonal naive, in your browser) and the
-  [Forecast page](https://maxgfr.github.io/skycmd/forecast/) of the project site (next to v1,
+  [Forecast page](https://skycmd.maxgfr.fr/forecast/) of the project site (next to v1,
   TinyCast, Timestral-5M and the seasonal naive); it starts unticked
 - **Code:** [github.com/maxgfr/skycmd](https://github.com/maxgfr/skycmd) (100 % Rust)
 - **Spec:** [docs/SPEC-S6-CAST.md](https://github.com/maxgfr/skycmd/blob/main/docs/SPEC-S6-CAST.md)

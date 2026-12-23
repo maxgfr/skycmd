@@ -104,9 +104,9 @@ Measured on the build machine (Apple M5) while a GPU training was running, so an
 - **In your own page**, with the module of the [Install](/install/) page and the exact texts of the trained question (`site/.vitepress/theme/lib/s6-cases.ts`):
 
 ```js
-import SkyCmd from "https://maxgfr.github.io/skycmd/lib/skycmd.js";
+import SkyCmd from "https://skycmd.maxgfr.fr/lib/skycmd.js";
 
-const model = await SkyCmd.load("https://maxgfr.github.io/skycmd/models/s6-secrets-pico.gguf");
+const model = await SkyCmd.load("https://skycmd.maxgfr.fr/models/s6-secrets-pico.gguf");
 const [pNo, pYes] = model.decideRaw(
   "noul",
   "Does the text expose a usable secret (an API key, token, password or private key) that should be revoked?",

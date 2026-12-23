@@ -98,7 +98,7 @@ def gate_lead(entry: dict) -> str | None:
     return None
 
 
-SITE = "https://maxgfr.github.io/skycmd"
+SITE = "https://skycmd.maxgfr.fr"
 REPO = "https://github.com/maxgfr/skycmd"
 # the technical report of the project (site/paper/)
 REPORT = f"{SITE}/paper/"
@@ -233,7 +233,7 @@ def links_block(user: str, s: dict) -> str:
         parts.append(s["data_note"].replace("{user}", user))
     lines = [
         f"- **All results, failures included:** {results}",
-        f"- **Technical report:** [maxgfr.github.io/skycmd/paper]({REPORT})",
+        f"- **Technical report:** [skycmd.maxgfr.fr/paper]({REPORT})",
         f"- **Pre-registration:** {prereg}",
         f"- **Data:** {'; '.join(parts)}" if parts else None,
         f"- **Every demo, with its verdict:** [the skycmd Space](https://huggingface.co/spaces/{user}/skycmd)",
@@ -302,7 +302,7 @@ is sent to a server.
 - Model card: [{user}/{m}](https://huggingface.co/{user}/{m})
 - Every demo, with its verdict: [the skycmd Space](https://huggingface.co/spaces/{user}/skycmd)
 - All results, failures included: [results page]({s["results_url"] if s["results_url"].startswith(SITE) else SITE + "/results/"})
-- Technical report: [maxgfr.github.io/skycmd/paper]({REPORT})
+- Technical report: [skycmd.maxgfr.fr/paper]({REPORT})
 - Code: [github.com/maxgfr/skycmd]({REPO})
 """
 
@@ -472,9 +472,9 @@ Everything runs in your browser: a Rust inference engine compiled to WebAssembly
 where the browser supports it, else SIMD128) reads the GGUF files shipped with this Space. A
 model's files are downloaded only when its demo is opened. Nothing is sent to a server.
 
-- Project site: [maxgfr.github.io/skycmd]({SITE})
+- Project site: [skycmd.maxgfr.fr]({SITE})
 - All results, failures included: [results page]({SITE}/results/)
-- Technical report: [maxgfr.github.io/skycmd/paper]({REPORT})
+- Technical report: [skycmd.maxgfr.fr/paper]({REPORT})
 - Code: [github.com/maxgfr/skycmd]({REPO})
 """
 

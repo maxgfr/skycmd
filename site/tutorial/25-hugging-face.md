@@ -32,7 +32,7 @@ The demos of this site are Vue components:
 `site/space/vitepress-shim.ts`
 
 ```ts
-const SITE = 'https://maxgfr.github.io/skycmd'
+const SITE = 'https://skycmd.maxgfr.fr'
 const LOCAL = ['/pkg/', '/models/', '/doom/', '/results/s5.json']
 
 export function withBase(path: string): string {

@@ -30,7 +30,7 @@ datasets:
 **What it is good for:** a playground for questions you write yourself, not a product: 26 % of
 its answers flip when the definitions are paraphrased, and four test sets fall below their
 majority class. For the models that fit a real project (end of turn, tool routing), see
-[Use it for real](https://maxgfr.github.io/skycmd/use/).
+[Use it for real](https://skycmd.maxgfr.fr/use/).
 
 **A 17M-parameter decision model whose options cannot see each other.** You give it a state, a
 question and options (each with a one-line definition); one forward pass returns calibrated
@@ -131,7 +131,7 @@ skycmd decide --model s5-lite.gguf --request req.json --pretty
 
 Python: `pip install "skycmd @ git+https://github.com/maxgfr/skycmd#subdirectory=crates/sky-py"`,
 then `skycmd.Model("s5-lite.gguf").decide({...})`. In the browser, see the
-[install guide](https://maxgfr.github.io/skycmd/install/).
+[install guide](https://skycmd.maxgfr.fr/install/).
 
 ## Training
 

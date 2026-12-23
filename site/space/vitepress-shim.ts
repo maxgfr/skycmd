@@ -2,7 +2,7 @@
 // static page (a Hugging Face Space). Files shipped with the Space (wasm module, models, game
 // textures, sample clips, demo series, results) resolve next to the page; every other link points
 // at the project site.
-const SITE = 'https://maxgfr.github.io/skycmd'
+const SITE = 'https://skycmd.maxgfr.fr'
 const LOCAL = ['/pkg/', '/models/', '/doom/', '/ear/', '/forecast/demo-series.json', '/results/s5.json']
 
 export function withBase(path: string): string {

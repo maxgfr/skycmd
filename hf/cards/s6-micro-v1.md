@@ -129,7 +129,7 @@ cargo install --git https://github.com/maxgfr/skycmd sky-serve
 skycmd decide --model s6-micro-v1.gguf --request req.json --pretty
 ```
 
-Request format and bindings: [install guide](https://maxgfr.github.io/skycmd/install/).
+Request format and bindings: [install guide](https://skycmd.maxgfr.fr/install/).
 
 ## Training
 

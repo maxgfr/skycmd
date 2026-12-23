@@ -129,9 +129,9 @@ That second version ran on 15 and 16 November ([amendment 17](https://github.com
 - **In your own page**, with the module of the [Install](/install/) page:
 
 ```js
-import SkyCmd from "https://maxgfr.github.io/skycmd/lib/skycmd.js";
+import SkyCmd from "https://skycmd.maxgfr.fr/lib/skycmd.js";
 
-const model = await SkyCmd.load("https://maxgfr.github.io/skycmd/models/s6-nano.gguf");
+const model = await SkyCmd.load("https://skycmd.maxgfr.fr/models/s6-nano.gguf");
 const [pClimb, pDrift] = model.decideRaw(
   "choice",
   "Pick the control input for this frame so the drone clears the pipes.",

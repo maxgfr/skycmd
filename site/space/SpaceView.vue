@@ -22,7 +22,7 @@ import { DECISION, PROOFS } from './sections'
 const props = defineProps<{ cfg: SpaceConfig }>()
 /** A game Space whose model also answers free-text questions (manifest `task: general`, s6-nano). */
 const general = ref(false)
-const SITE = 'https://maxgfr.github.io/skycmd'
+const SITE = 'https://skycmd.maxgfr.fr'
 /** The verdict notice, first in the header (lib/gate.ts). */
 const verdict = computed(() => gateNotice(props.cfg))
 

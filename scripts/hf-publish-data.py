@@ -604,7 +604,7 @@ def provenance(s: dict, rows: dict, commit: str, carried: dict = None) -> str:
 
 
 # the project's pages that every data set card links
-SITE = "https://maxgfr.github.io/skycmd"
+SITE = "https://skycmd.maxgfr.fr"
 REPORT = f"{SITE}/paper/"
 # the models of the project and what they read: hf/spaces.json (`datasets.train`, `datasets.test`)
 # and their verdicts, site/public/models/manifest.json (`gate`)
@@ -655,7 +655,7 @@ def readers_section(user: str, repo: str, note: str = "", spaces: list = None, m
 {body}
 
 Every demo, with its model's verdict: [the skycmd Space](https://huggingface.co/spaces/{user}/skycmd).
-Technical report: [maxgfr.github.io/skycmd/paper]({REPORT}).
+Technical report: [skycmd.maxgfr.fr/paper]({REPORT}).
 """
 
 

@@ -2,7 +2,7 @@
 
 One table per line of work, in the order the lines started, then the documents that serve every
 line. Each row gives a version, its status with its date (copied from the
-[Results](https://maxgfr.github.io/skycmd/results/) page), its pre-registration, the studies and
+[Results](https://skycmd.maxgfr.fr/results/) page), its pre-registration, the studies and
 diagnoses written around it, and its result folder. A result folder marked "not committed" exists
 only on the training machine, and since the deletions of 19 and 20/11/2026 only its small text and
 JSON files are left there ([`data-inventory.md`](data-inventory.md), sections 9 to 11); its numbers
@@ -19,7 +19,7 @@ s6-micro2, s6-cast-pico, s6-cast2-pico, s6-sleep3 and s6-sleep4) were made repos
 measured value changed. Paths into the data folder outside the repository are left as recorded.
 Final status, 20/11/2026: the experiments are finished; every line below is closed or published,
 and no pre-registration is open. The whole project is written up in the technical report,
-[`site/paper/index.md`](../site/paper/index.md) (<https://maxgfr.github.io/skycmd/paper/>).
+[`site/paper/index.md`](../site/paper/index.md) (<https://skycmd.maxgfr.fr/paper/>).
 
 ## s1 to s5 (October 2026)
 

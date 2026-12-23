@@ -178,7 +178,7 @@ Export the same variable when you run `cargo build -p sky-train` by hand. With a
 
 ### The site works locally but not on GitHub Pages
 
-The site is served from `https://<user>.github.io/skycmd/`, not from the domain root. VitePress therefore needs `base: '/skycmd/'` in the site config. Everything under `site/public/` (`pkg/sky_web.js`, `pkg/sky_web_bg.wasm`, `models/*.gguf`, `models/manifest.json`, `bench.json`) must be fetched with that base: use VitePress's `withBase()` or `import.meta.env.BASE_URL`, never a hard-coded `/models/...`. The usual symptom is a 404 on the `.gguf` or `.wasm` request in the browser's network panel. Also run `scripts/build-wasm.sh` before building the site (`npm --prefix site run docs:build`): `site/public/pkg` is gitignored, so a fresh clone has no module.
+This site has its own domain, so its config says `base: '/'`. A fork is served from `https://<user>.github.io/skycmd/`, not from the domain root: VitePress then needs `base: '/skycmd/'` in the site config. Everything under `site/public/` (`pkg/sky_web.js`, `pkg/sky_web_bg.wasm`, `models/*.gguf`, `models/manifest.json`, `bench.json`) must be fetched with that base: use VitePress's `withBase()` or `import.meta.env.BASE_URL`, never a hard-coded `/models/...`. The usual symptom is a 404 on the `.gguf` or `.wasm` request in the browser's network panel. Also run `scripts/build-wasm.sh` before building the site (`npm --prefix site run docs:build`): `site/public/pkg` is gitignored, so a fresh clone has no module.
 
 ### Other messages you may see
 

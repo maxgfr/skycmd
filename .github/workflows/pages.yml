@@ -1,5 +1,5 @@
 # Build the wasm module and the VitePress site, then deploy to GitHub Pages
-# (https://<user>.github.io/skycmd/, matching `base: '/skycmd/'` in site/.vitepress/config.ts).
+# (https://skycmd.maxgfr.fr/, matching `base: '/'` in site/.vitepress/config.ts).
 name: Pages
 
 on:
@@ -39,7 +39,7 @@ jobs:
       - name: Build the wasm modules (SIMD128 and relaxed SIMD)
         run: scripts/build-wasm.sh
 
-      # The npm package `skycmd`, served as https://<user>.github.io/skycmd/lib/skycmd.js
+      # The npm package `skycmd`, served as https://skycmd.maxgfr.fr/lib/skycmd.js
       - name: Build the JS package and copy it to site/public/lib
         run: |
           sh packages/skycmd-js/scripts/build.sh

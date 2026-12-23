@@ -55,9 +55,9 @@ The [Listen](/ear/) demo runs the model with this policy (the defaults of `site/
 The browser or Deno (`deno run --allow-net --allow-import`), with the module this site deploys. The detector reads 16 kHz mono audio as a `Float32Array` in [−1, 1]; if your audio comes at another rate, resample it first (the Listen demo uses a linear resampler).
 
 ```js
-import init, { TurnDetector } from 'https://maxgfr.github.io/skycmd/lib/sky_infer.js'
+import init, { TurnDetector } from 'https://skycmd.maxgfr.fr/lib/sky_infer.js'
 
-const SITE = 'https://maxgfr.github.io/skycmd'
+const SITE = 'https://skycmd.maxgfr.fr'
 await init({ module_or_path: `${SITE}/lib/sky_infer_bg.wasm` })
 const gguf = new Uint8Array(await (await fetch(`${SITE}/models/s6-ear2-nano.gguf`)).arrayBuffer())
 const det = new TurnDetector(gguf)
@@ -123,9 +123,9 @@ An assistant with tools has to choose, for each request, which tool to call, or 
 It is 3.7 MB in two files: `s6-route-nano.gguf` (2.4 MB, the model part) and `s6-route-embed.gguf` (1.3 MB, the embedding part). With the tool list cached, it takes 30.9 ms per request in WebAssembly (measured under Node on a machine in use). Numbers: [Results](/results/#s6-route-passed) and [`runs/s6-nano3/eval-fresh/results.md`](https://github.com/maxgfr/skycmd/blob/main/runs/s6-nano3/eval-fresh/results.md). Try your own list on the [Router](/router/) page.
 
 ```js
-import init, { ToolRouter } from 'https://maxgfr.github.io/skycmd/pkg/sky_web.js'
+import init, { ToolRouter } from 'https://skycmd.maxgfr.fr/pkg/sky_web.js'
 
-const SITE = 'https://maxgfr.github.io/skycmd'
+const SITE = 'https://skycmd.maxgfr.fr'
 await init({ module_or_path: `${SITE}/pkg/sky_web_bg.wasm` })
 const bytes = async (file) => new Uint8Array(await (await fetch(`${SITE}/models/${file}`)).arrayBuffer())
 const router = new ToolRouter(await bytes('s6-route-nano.gguf'), await bytes('s6-route-embed.gguf'))
@@ -215,7 +215,7 @@ More: the [model card](https://huggingface.co/maxgfr/s6-secrets-verify-pico) and
 ## In production {#in-production}
 
 - **Host the files yourself.** The examples above load the `.js`, `.wasm` and `.gguf` files from this site to stay short. These files change with each deploy of the site, and the JavaScript glue must match its `.wasm`. Copy the ones you use into your project and serve them with it.
-- **Check each `.gguf`** against its sha256 in [`models/manifest.json`](https://maxgfr.github.io/skycmd/models/manifest.json) (for s6-route, the two files are under `files`), for example with `shasum -a 256 s6-ear2-nano.gguf`. The [Install](/install/#models) page lists where to download each file.
+- **Check each `.gguf`** against its sha256 in [`models/manifest.json`](https://skycmd.maxgfr.fr/models/manifest.json) (for s6-route, the two files are under `files`), for example with `shasum -a 256 s6-ear2-nano.gguf`. The [Install](/install/#models) page lists where to download each file.
 - **Other runtimes.** `TurnDetector` and `ToolRouter` are in the WebAssembly modules (`lib/sky_infer.js` has `TurnDetector`; `pkg/sky_web.js` has both) and in Rust: `sky_infer::turn` and `sky_web::router::Router` (`crates/sky-web/src/router.rs`), usable as a git dependency on this repository. Natively, `sky-turn` and `sky-route fuse` run them on files (the model cards show how). The Python wheel and the `skycmd` command line and HTTP server expose only the generic decision API (`Model.decide`, `POST /v1/systemone`), not these two.
 - **Nothing is on npm or PyPI**: outside the browser, build from the repository ([Install](/install/)).
 

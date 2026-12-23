@@ -37,7 +37,7 @@
     "modernbert",
     "inference"
   ],
-  "homepage": "https://maxgfr.github.io/skycmd/install/",
+  "homepage": "https://skycmd.maxgfr.fr/install/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/maxgfr/skycmd.git",

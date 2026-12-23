@@ -1,6 +1,6 @@
 # skycmd
 
-[![Technical report DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24418316.svg)](https://doi.org/10.5281/zenodo.24418316) [![Methods paper DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24420816.svg)](https://doi.org/10.5281/zenodo.24420816) [![Site](https://img.shields.io/badge/site-maxgfr.github.io%2Fskycmd-blue)](https://maxgfr.github.io/skycmd/) [![Hugging Face collection](https://img.shields.io/badge/%F0%9F%A4%97%20collection-skycmd-yellow)](https://huggingface.co/collections/maxgfr/skycmd-6b001dd30a7cb5724995b603) [![Every demo](https://img.shields.io/badge/%F0%9F%A4%97%20Space-every%20demo-yellow)](https://huggingface.co/spaces/maxgfr/skycmd) [![License](https://img.shields.io/badge/code-Apache--2.0-green)](LICENSE)
+[![Technical report DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24418316.svg)](https://doi.org/10.5281/zenodo.24418316) [![Methods paper DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24420816.svg)](https://doi.org/10.5281/zenodo.24420816) [![Site](https://img.shields.io/badge/site-skycmd.maxgfr.fr-blue)](https://skycmd.maxgfr.fr/) [![Hugging Face collection](https://img.shields.io/badge/%F0%9F%A4%97%20collection-skycmd-yellow)](https://huggingface.co/collections/maxgfr/skycmd-6b001dd30a7cb5724995b603) [![Every demo](https://img.shields.io/badge/%F0%9F%A4%97%20Space-every%20demo-yellow)](https://huggingface.co/spaces/maxgfr/skycmd) [![License](https://img.shields.io/badge/code-Apache--2.0-green)](LICENSE)
 
 skycmd trains small decision models and runs them in the browser. A decision model does not generate text: it reads a state (a game frame, a text, a request with a list of tools, a few seconds of audio) and typed questions, and returns a calibrated probability for every allowed option in one forward pass. The models were trained from scratch in Rust on one Apple M5 MacBook, and every demo runs them in WebAssembly from the files their numbers were measured on.
 
@@ -10,12 +10,12 @@ The experiments are finished, as of 20 November 2026. Every line is closed or pu
 
 ## Links
 
-- **The site**: <https://maxgfr.github.io/skycmd/>, with [Use it for real](https://maxgfr.github.io/skycmd/use/) (which files fit a real project, and the code), [Models](https://maxgfr.github.io/skycmd/models/), [Results](https://maxgfr.github.io/skycmd/results/) (every gate and its numbers, failures included) and [What we bring](https://maxgfr.github.io/skycmd/novelty/) (every claim, its measurement, its evidence and the prior work it builds on).
+- **The site**: <https://skycmd.maxgfr.fr/>, with [Use it for real](https://skycmd.maxgfr.fr/use/) (which files fit a real project, and the code), [Models](https://skycmd.maxgfr.fr/models/), [Results](https://skycmd.maxgfr.fr/results/) (every gate and its numbers, failures included) and [What we bring](https://skycmd.maxgfr.fr/novelty/) (every claim, its measurement, its evidence and the prior work it builds on).
 - **Hugging Face**:
   - every demo in one Space: [maxgfr/skycmd](https://huggingface.co/spaces/maxgfr/skycmd);
   - the collection [skycmd](https://huggingface.co/collections/maxgfr/skycmd-6b001dd30a7cb5724995b603): the hub Space, the models by verdict, their Spaces and the 16 data sets;
   - every model, Space and data set: [huggingface.co/maxgfr](https://huggingface.co/maxgfr). Each model card opens with its verdict; each data set gives the licence of each source ([`DATA_LICENSES.md`](DATA_LICENSES.md)).
-- **The papers**: the technical report ([site](https://maxgfr.github.io/skycmd/paper/), [PDF](https://maxgfr.github.io/skycmd/paper/skycmd-technical-report.pdf), [DOI](https://doi.org/10.5281/zenodo.24418316)) and the methods paper ([site](https://maxgfr.github.io/skycmd/paper/methods/), [PDF](https://maxgfr.github.io/skycmd/paper/skycmd-methods.pdf), [DOI](https://doi.org/10.5281/zenodo.24420816)).
+- **The papers**: the technical report ([site](https://skycmd.maxgfr.fr/paper/), [PDF](https://skycmd.maxgfr.fr/paper/skycmd-technical-report.pdf), [DOI](https://doi.org/10.5281/zenodo.24418316)) and the methods paper ([site](https://skycmd.maxgfr.fr/paper/methods/), [PDF](https://skycmd.maxgfr.fr/paper/skycmd-methods.pdf), [DOI](https://doi.org/10.5281/zenodo.24420816)).
 - **The raw archive**: the release [`archive-2026-11-20`](https://github.com/maxgfr/skycmd/releases/tag/archive-2026-11-20): raw traces of two gates, run logs and intermediate model files ([`docs/data-inventory.md`](docs/data-inventory.md), section 13).
 
 ## The 20 published models
@@ -24,20 +24,20 @@ Sizes are the files of [`site/public/models/manifest.json`](site/public/models/m
 
 | model | what it does | size | verdict | Hugging Face |
 |---|---|---:|---|---|
-| [s6-ear2-nano](https://maxgfr.github.io/skycmd/results/#s6-ear2-nano-passed) | detects the end of a speaker's turn from the last 4 s of audio | 632 KB | passed | [model](https://huggingface.co/maxgfr/s6-ear2-nano) · [demo](https://huggingface.co/spaces/maxgfr/s6-ear2-nano) |
-| [s6-route](https://maxgfr.github.io/skycmd/results/#s6-route-passed) | picks a tool from a list given at run time, or says that none fits | 3.7 MB, two files | passed, on fresh slates; system defined after v2's test was read | [model](https://huggingface.co/maxgfr/s6-route) · [demo](https://huggingface.co/spaces/maxgfr/s6-route) |
-| [s6-nano](https://maxgfr.github.io/skycmd/results/#s6-nano-passed-published-at-full-depth) | plays four browser games and answers typed questions in free text | 715 KB | passed | [model](https://huggingface.co/maxgfr/s6-nano) · [demo](https://huggingface.co/spaces/maxgfr/s6-nano) |
-| [s6-micro](https://maxgfr.github.io/skycmd/results/#s6-micro-v2-passed-on-a-second-look) | the same, four times larger | 2.4 MB | passed, on a second look | [model](https://huggingface.co/maxgfr/s6-micro) · [demo](https://huggingface.co/spaces/maxgfr/s6-micro) |
-| [s6-secrets-pico](https://maxgfr.github.io/skycmd/results/#s6-secrets-pico-passed-published-at-full-depth) | says whether a short text exposes a secret, and which service issued it | 250 KB | passed on its synthetic bench; fails on real files | [model](https://huggingface.co/maxgfr/s6-secrets-pico) · [demo](https://huggingface.co/spaces/maxgfr/s6-secrets-pico) |
-| [s6-micro-v1](https://maxgfr.github.io/skycmd/results/#s6-micro-v1-failed-on-calibration-only) | the first version of s6-micro | 2.4 MB | failed its gate (calibration) | [model](https://huggingface.co/maxgfr/s6-micro-v1) · [demo](https://huggingface.co/spaces/maxgfr/s6-micro-v1) |
-| [s6-ear-nano](https://maxgfr.github.io/skycmd/results/#s6-ear-nano-failed) | answers typed questions about the last 10 s of audio | 899 KB | failed its gate | [model](https://huggingface.co/maxgfr/s6-ear-nano) · [demo](https://huggingface.co/spaces/maxgfr/s6-ear-nano) |
-| [s6-ear3-nano](https://maxgfr.github.io/skycmd/results/#s6-ear3-nano-failed) | s6-ear2-nano trained again on real two-speaker conversations | 632 KB | failed its gate | [model](https://huggingface.co/maxgfr/s6-ear3-nano) · [demo](https://huggingface.co/spaces/maxgfr/s6-ear3-nano) |
-| [s6-cast-pico](https://maxgfr.github.io/skycmd/results/#s6-cast-pico-failed) | forecasts the next 64 steps of a time series as nine deciles | 143 KB | failed its gate | [model](https://huggingface.co/maxgfr/s6-cast-pico) · [demo](https://huggingface.co/spaces/maxgfr/s6-cast-pico) |
-| [s6-cast2-pico](https://maxgfr.github.io/skycmd/results/#s6-cast2-pico-failed) | the same, with the periods it detects as an extra input | 149 KB | failed its gate | [model](https://huggingface.co/maxgfr/s6-cast2-pico) · [demo](https://huggingface.co/spaces/maxgfr/s6-cast2-pico) |
-| [s6-secrets-verify-pico](https://maxgfr.github.io/skycmd/results/#s6-secrets-verify-pico-failed) | judges whether a value found by a secret-scanning rule is a real credential | 250 KB | failed its gate | [model](https://huggingface.co/maxgfr/s6-secrets-verify-pico) · [demo](https://huggingface.co/spaces/maxgfr/s6-secrets-verify-pico) |
-| [s6-route-nano](https://maxgfr.github.io/skycmd/results/#s6-route-nano-failed) | picks a tool from a run-time list, with each tool's BM25 score in its input | 2.4 MB | failed its gate | [model](https://huggingface.co/maxgfr/s6-route-nano) · [demo](https://huggingface.co/spaces/maxgfr/s6-route-nano) |
-| [s6-route7-nano](https://maxgfr.github.io/skycmd/results/#s6-route7-nano-failed) | s6-route with its model part retrained, read on tools of a new family | 3.7 MB, two files | failed its gate | [model](https://huggingface.co/maxgfr/s6-route7-nano) · [demo](https://huggingface.co/spaces/maxgfr/s6-route7-nano) |
-| [s6-sleep3-nano](https://maxgfr.github.io/skycmd/results/#s6-sleep3-nano-failed) | s6-nano with a fast-weight memory that carries a fact across frames | 752 KB | failed its gate | [model](https://huggingface.co/maxgfr/s6-sleep3-nano) · [demo](https://huggingface.co/spaces/maxgfr/s6-sleep3-nano) |
+| [s6-ear2-nano](https://skycmd.maxgfr.fr/results/#s6-ear2-nano-passed) | detects the end of a speaker's turn from the last 4 s of audio | 632 KB | passed | [model](https://huggingface.co/maxgfr/s6-ear2-nano) · [demo](https://huggingface.co/spaces/maxgfr/s6-ear2-nano) |
+| [s6-route](https://skycmd.maxgfr.fr/results/#s6-route-passed) | picks a tool from a list given at run time, or says that none fits | 3.7 MB, two files | passed, on fresh slates; system defined after v2's test was read | [model](https://huggingface.co/maxgfr/s6-route) · [demo](https://huggingface.co/spaces/maxgfr/s6-route) |
+| [s6-nano](https://skycmd.maxgfr.fr/results/#s6-nano-passed-published-at-full-depth) | plays four browser games and answers typed questions in free text | 715 KB | passed | [model](https://huggingface.co/maxgfr/s6-nano) · [demo](https://huggingface.co/spaces/maxgfr/s6-nano) |
+| [s6-micro](https://skycmd.maxgfr.fr/results/#s6-micro-v2-passed-on-a-second-look) | the same, four times larger | 2.4 MB | passed, on a second look | [model](https://huggingface.co/maxgfr/s6-micro) · [demo](https://huggingface.co/spaces/maxgfr/s6-micro) |
+| [s6-secrets-pico](https://skycmd.maxgfr.fr/results/#s6-secrets-pico-passed-published-at-full-depth) | says whether a short text exposes a secret, and which service issued it | 250 KB | passed on its synthetic bench; fails on real files | [model](https://huggingface.co/maxgfr/s6-secrets-pico) · [demo](https://huggingface.co/spaces/maxgfr/s6-secrets-pico) |
+| [s6-micro-v1](https://skycmd.maxgfr.fr/results/#s6-micro-v1-failed-on-calibration-only) | the first version of s6-micro | 2.4 MB | failed its gate (calibration) | [model](https://huggingface.co/maxgfr/s6-micro-v1) · [demo](https://huggingface.co/spaces/maxgfr/s6-micro-v1) |
+| [s6-ear-nano](https://skycmd.maxgfr.fr/results/#s6-ear-nano-failed) | answers typed questions about the last 10 s of audio | 899 KB | failed its gate | [model](https://huggingface.co/maxgfr/s6-ear-nano) · [demo](https://huggingface.co/spaces/maxgfr/s6-ear-nano) |
+| [s6-ear3-nano](https://skycmd.maxgfr.fr/results/#s6-ear3-nano-failed) | s6-ear2-nano trained again on real two-speaker conversations | 632 KB | failed its gate | [model](https://huggingface.co/maxgfr/s6-ear3-nano) · [demo](https://huggingface.co/spaces/maxgfr/s6-ear3-nano) |
+| [s6-cast-pico](https://skycmd.maxgfr.fr/results/#s6-cast-pico-failed) | forecasts the next 64 steps of a time series as nine deciles | 143 KB | failed its gate | [model](https://huggingface.co/maxgfr/s6-cast-pico) · [demo](https://huggingface.co/spaces/maxgfr/s6-cast-pico) |
+| [s6-cast2-pico](https://skycmd.maxgfr.fr/results/#s6-cast2-pico-failed) | the same, with the periods it detects as an extra input | 149 KB | failed its gate | [model](https://huggingface.co/maxgfr/s6-cast2-pico) · [demo](https://huggingface.co/spaces/maxgfr/s6-cast2-pico) |
+| [s6-secrets-verify-pico](https://skycmd.maxgfr.fr/results/#s6-secrets-verify-pico-failed) | judges whether a value found by a secret-scanning rule is a real credential | 250 KB | failed its gate | [model](https://huggingface.co/maxgfr/s6-secrets-verify-pico) · [demo](https://huggingface.co/spaces/maxgfr/s6-secrets-verify-pico) |
+| [s6-route-nano](https://skycmd.maxgfr.fr/results/#s6-route-nano-failed) | picks a tool from a run-time list, with each tool's BM25 score in its input | 2.4 MB | failed its gate | [model](https://huggingface.co/maxgfr/s6-route-nano) · [demo](https://huggingface.co/spaces/maxgfr/s6-route-nano) |
+| [s6-route7-nano](https://skycmd.maxgfr.fr/results/#s6-route7-nano-failed) | s6-route with its model part retrained, read on tools of a new family | 3.7 MB, two files | failed its gate | [model](https://huggingface.co/maxgfr/s6-route7-nano) · [demo](https://huggingface.co/spaces/maxgfr/s6-route7-nano) |
+| [s6-sleep3-nano](https://skycmd.maxgfr.fr/results/#s6-sleep3-nano-failed) | s6-nano with a fast-weight memory that carries a fact across frames | 752 KB | failed its gate | [model](https://huggingface.co/maxgfr/s6-sleep3-nano) · [demo](https://huggingface.co/spaces/maxgfr/s6-sleep3-nano) |
 | [s4-micro](BENCH.md#skycmd-s4-s4-micro-generic-decisions-distilled-from-qwen35-experimental) | generic decisions with options in free text, distilled from Qwen3.5-4B | 2.4 MB | failed its gate (fixed before training, no pre-registration document) | [model](https://huggingface.co/maxgfr/s4-micro) · [demo](https://huggingface.co/spaces/maxgfr/s4-micro) |
 | [s5-lite](hf/cards/s5-lite.md) | answers questions you write, each option defined in plain words | 20.7 MB | no gate (the pre-registered s5 bets failed; this longer run is outside them) | [model](https://huggingface.co/maxgfr/s5-lite) · [demo](https://huggingface.co/spaces/maxgfr/s5-lite) |
 | [s3-pico](hf/cards/s3-pico.md) | plays four browser games from the game state | 251 KB | no gate | [model](https://huggingface.co/maxgfr/s3-pico) · [demo](https://huggingface.co/spaces/maxgfr/s3-pico) |
@@ -45,26 +45,26 @@ Sizes are the files of [`site/public/models/manifest.json`](site/public/models/m
 | [s2-nano](hf/cards/s2-nano.md) | plays the three drone games | 702 KB | no gate | [model](https://huggingface.co/maxgfr/s2-nano) · [demo](https://huggingface.co/spaces/maxgfr/s2-nano) |
 | [s2-nano-doom](hf/cards/s2-nano-doom.md) | s2-nano fine-tuned for the Doom-like game | 702 KB | no gate | [model](https://huggingface.co/maxgfr/s2-nano-doom) · [demo](https://huggingface.co/spaces/maxgfr/s2-nano-doom) |
 
-Every number behind these verdicts is on [Results](https://maxgfr.github.io/skycmd/results/) and in [`BENCH.md`](BENCH.md); what each model is for and where to try it is on [Models](https://maxgfr.github.io/skycmd/models/).
+Every number behind these verdicts is on [Results](https://skycmd.maxgfr.fr/results/) and in [`BENCH.md`](BENCH.md); what each model is for and where to try it is on [Models](https://skycmd.maxgfr.fr/models/).
 
 ### Which model for a real project
 
-Two files can go into a project outside the games: **s6-ear2-nano**, the end of a speaker's turn for a voice agent, used with a fallback timer, and **s6-route**, a tool router for tool lists with distinctive names (on tools of a new family it does not beat BM25, and all-MiniLM-L6-v2 does better). **s6-secrets-verify-pico** failed its gate and runs only as an opt-in experiment inside [secretgate](https://github.com/maxgfr/secretgate). The other files are for the games, the demos and the playground, or are published as results. [Use it for real](https://maxgfr.github.io/skycmd/use/) gives the code and the limits of each.
+Two files can go into a project outside the games: **s6-ear2-nano**, the end of a speaker's turn for a voice agent, used with a fallback timer, and **s6-route**, a tool router for tool lists with distinctive names (on tools of a new family it does not beat BM25, and all-MiniLM-L6-v2 does better). **s6-secrets-verify-pico** failed its gate and runs only as an opt-in experiment inside [secretgate](https://github.com/maxgfr/secretgate). The other files are for the games, the demos and the playground, or are published as results. [Use it for real](https://skycmd.maxgfr.fr/use/) gives the code and the limits of each.
 
 ## Try it
 
-Nothing to install for the demos: [Play](https://maxgfr.github.io/skycmd/play/) four games, ask your own questions on [Live](https://maxgfr.github.io/skycmd/live/), pick a tool on [Router](https://maxgfr.github.io/skycmd/router/), forecast a series on [Forecast](https://maxgfr.github.io/skycmd/forecast/), test end-of-turn detection on [Listen](https://maxgfr.github.io/skycmd/ear/). The two failed models with a page of their own are on [Secrets verifier](https://maxgfr.github.io/skycmd/secrets-verify/) and [Memory](https://maxgfr.github.io/skycmd/memory/). To call the end-of-turn detector or the tool router from your own code, see [Use it for real](https://maxgfr.github.io/skycmd/use/). In the games the model only advises, and coded rules (geofence, ceiling, battery, collision reflex) keep a veto: a demo and a tutorial, not flight software.
+Nothing to install for the demos: [Play](https://skycmd.maxgfr.fr/play/) four games, ask your own questions on [Live](https://skycmd.maxgfr.fr/live/), pick a tool on [Router](https://skycmd.maxgfr.fr/router/), forecast a series on [Forecast](https://skycmd.maxgfr.fr/forecast/), test end-of-turn detection on [Listen](https://skycmd.maxgfr.fr/ear/). The two failed models with a page of their own are on [Secrets verifier](https://skycmd.maxgfr.fr/secrets-verify/) and [Memory](https://skycmd.maxgfr.fr/memory/). To call the end-of-turn detector or the tool router from your own code, see [Use it for real](https://skycmd.maxgfr.fr/use/). In the games the model only advises, and coded rules (geofence, ceiling, battery, collision reflex) keep a veto: a demo and a tutorial, not flight software.
 
 To run a model yourself, a `.gguf` file and the `skycmd` command line are enough:
 
 ```sh
 cargo install --git https://github.com/maxgfr/skycmd sky-serve    # installs the `skycmd` binary
-curl -LO https://maxgfr.github.io/skycmd/models/s3-pico.gguf
+curl -LO https://skycmd.maxgfr.fr/models/s3-pico.gguf
 skycmd info s3-pico.gguf                                         # sizes, temperatures, exit thresholds
 skycmd decide --model s3-pico.gguf --request req.json --pretty   # one request from a file
 ```
 
-The request format, the browser module, Node, Deno, Bun, Python, the HTTP server and llama.cpp are on [Install](https://maxgfr.github.io/skycmd/install/). To train the models yourself, the [tutorial](https://maxgfr.github.io/skycmd/tutorial/) rebuilds everything step by step and gives every training command in one block.
+The request format, the browser module, Node, Deno, Bun, Python, the HTTP server and llama.cpp are on [Install](https://skycmd.maxgfr.fr/install/). To train the models yourself, the [tutorial](https://skycmd.maxgfr.fr/tutorial/) rebuilds everything step by step and gives every training command in one block.
 
 ## Reproduce a result
 
@@ -116,13 +116,13 @@ Each s6 model was trained by one script under its pre-registration; the small re
 
 ## Licence and citation
 
-The code is under the Apache-2.0 licence ([`LICENSE`](LICENSE)). The data sets keep their own licences, listed source by source in [`DATA_LICENSES.md`](DATA_LICENSES.md). To cite the project, use [`CITATION.cff`](CITATION.cff), which points to the [technical report](https://maxgfr.github.io/skycmd/paper/) and its DOI, [10.5281/zenodo.24418316](https://doi.org/10.5281/zenodo.24418316).
+The code is under the Apache-2.0 licence ([`LICENSE`](LICENSE)). The data sets keep their own licences, listed source by source in [`DATA_LICENSES.md`](DATA_LICENSES.md). To cite the project, use [`CITATION.cff`](CITATION.cff), which points to the [technical report](https://skycmd.maxgfr.fr/paper/) and its DOI, [10.5281/zenodo.24418316](https://doi.org/10.5281/zenodo.24418316).
 
 ## The papers
 
-[*Pre-registered gates for small models trained on one laptop: what passed, what failed, and what the readings show*](https://maxgfr.github.io/skycmd/paper/), Maxime Golfier, technical report, 21 November 2026 (not peer-reviewed).
+[*Pre-registered gates for small models trained on one laptop: what passed, what failed, and what the readings show*](https://skycmd.maxgfr.fr/paper/), Maxime Golfier, technical report, 21 November 2026 (not peer-reviewed).
 
-- Read it on the site: [maxgfr.github.io/skycmd/paper](https://maxgfr.github.io/skycmd/paper/), or as a [PDF](https://maxgfr.github.io/skycmd/paper/skycmd-technical-report.pdf).
+- Read it on the site: [skycmd.maxgfr.fr/paper](https://skycmd.maxgfr.fr/paper/), or as a [PDF](https://skycmd.maxgfr.fr/paper/skycmd-technical-report.pdf).
 - On Zenodo: [DOI 10.5281/zenodo.24418316](https://doi.org/10.5281/zenodo.24418316), with its LaTeX source.
 - The LaTeX source is in [`paper/`](paper/); `scripts/build-paper.sh` builds the PDF.
 
@@ -136,14 +136,14 @@ It reports every gated experiment of the project: from s5 on, each one had a pre
   year      = {2026},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.24418316},
-  url       = {https://maxgfr.github.io/skycmd/paper/},
+  url       = {https://skycmd.maxgfr.fr/paper/},
   note      = {Technical report, not peer-reviewed}
 }
 ```
 
-[*Looped ternary encoders for typed decisions: a recipe from laptop to browser*](https://maxgfr.github.io/skycmd/paper/methods/), Maxime Golfier, technical report, 21 November 2026 (not peer-reviewed), the companion on method.
+[*Looped ternary encoders for typed decisions: a recipe from laptop to browser*](https://skycmd.maxgfr.fr/paper/methods/), Maxime Golfier, technical report, 21 November 2026 (not peer-reviewed), the companion on method.
 
-- Read it on the site: [maxgfr.github.io/skycmd/paper/methods](https://maxgfr.github.io/skycmd/paper/methods/), or as a [PDF](https://maxgfr.github.io/skycmd/paper/skycmd-methods.pdf).
+- Read it on the site: [skycmd.maxgfr.fr/paper/methods](https://skycmd.maxgfr.fr/paper/methods/), or as a [PDF](https://skycmd.maxgfr.fr/paper/skycmd-methods.pdf).
 - On Zenodo: [DOI 10.5281/zenodo.24420816](https://doi.org/10.5281/zenodo.24420816), with its LaTeX source.
 - The LaTeX source is in [`paper/methods/`](paper/methods/); `scripts/build-paper.sh --methods` builds the PDF.
 
@@ -157,7 +157,7 @@ It describes how the models, their training, their calibration and the engine wo
   year         = {2026},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.24420816},
-  howpublished = {\url{https://maxgfr.github.io/skycmd/paper/methods/}},
+  howpublished = {\url{https://skycmd.maxgfr.fr/paper/methods/}},
   note         = {Technical report, not peer-reviewed}
 }
 ```

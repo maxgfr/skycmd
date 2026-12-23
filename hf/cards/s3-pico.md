@@ -25,7 +25,7 @@ tags:
 **What it is good for:** the skycmd games and demos, where coded rules keep a veto over its
 choices; it is not flight software, and not a free-text classifier (0.382 on
 `typed_decisions_bench`, below the majority class, 0.398). For the models that fit a real project
-(end of turn, tool routing), see [Use it for real](https://maxgfr.github.io/skycmd/use/).
+(end of turn, tool routing), see [Use it for real](https://skycmd.maxgfr.fr/use/).
 
 **A 251 KB decision model that plays four games in your browser.** 445,345 ternary parameters: one
 weight-shared state block applied up to 4 times, with an exit after each pass. It reads the game
@@ -35,7 +35,7 @@ coded safety reflex keeps a veto.
 - **Demo:** [huggingface.co/spaces/{{USER}}/s3-pico](https://huggingface.co/spaces/{{USER}}/s3-pico)
   (watch it play, or take the controls)
 - **Code:** [github.com/maxgfr/skycmd](https://github.com/maxgfr/skycmd) (100 % Rust)
-- **Story:** [chapter 21](https://maxgfr.github.io/skycmd/tutorial/21-s3-recursive-tiny)
+- **Story:** [chapter 21](https://skycmd.maxgfr.fr/tutorial/21-s3-recursive-tiny)
 {{LINKS}}
 
 ## Results (closed loop, `sky-arena`, 30 episodes per game, seed 7)
@@ -68,7 +68,7 @@ cargo install --git https://github.com/maxgfr/skycmd sky-serve
 skycmd decide --model s3-pico.gguf --request req.json --pretty
 ```
 
-Request format and bindings: [install guide](https://maxgfr.github.io/skycmd/install/). The games
+Request format and bindings: [install guide](https://skycmd.maxgfr.fr/install/). The games
 are civil drone scenarios and a Doom-like shooter drawn with Freedoom art; the model only advises
 and coded rules always keep a veto. This is a demo and a tutorial, not flight software.
 

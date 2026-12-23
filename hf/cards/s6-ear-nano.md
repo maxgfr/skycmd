@@ -47,7 +47,7 @@ be one.
 - **Demo:** [huggingface.co/spaces/{{USER}}/s6-ear-nano](https://huggingface.co/spaces/{{USER}}/s6-ear-nano)
   (the microphone or sample clips; the audio never leaves your browser)
 - **Code:** [github.com/maxgfr/skycmd](https://github.com/maxgfr/skycmd) (100 % Rust)
-- **How it works:** [tutorial chapter 26](https://maxgfr.github.io/skycmd/tutorial/26-s6-ear)
+- **How it works:** [tutorial chapter 26](https://skycmd.maxgfr.fr/tutorial/26-s6-ear)
 {{LINKS}}
 
 ## Results
@@ -123,7 +123,7 @@ those of `crates/sky-data/src/audio.rs`:
 - `choice`: "Which word was said?", options `yes`, `no`, `up`, `down`, `left`, `right`, `on`,
   `off`, `stop`, `go`, `silence: nothing was said`, `unknown: another word`.
 
-Install and bindings: [install guide](https://maxgfr.github.io/skycmd/install/).
+Install and bindings: [install guide](https://skycmd.maxgfr.fr/install/).
 
 ## Training
 

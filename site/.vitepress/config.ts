@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { defineConfig, type HeadConfig } from 'vitepress'
 
-const SITE_URL = 'https://maxgfr.github.io/skycmd/'
+const SITE_URL = 'https://skycmd.maxgfr.fr/'
 const SITE_DESCRIPTION =
   'Tiny decision models trained on one laptop and run in your browser through WebAssembly, with pre-registered gates and every result published, failures included.'
 
@@ -82,15 +82,15 @@ const groups: [string, number, number][] = [
   ['The s6 family', 25, 28],
 ]
 
-// Every maxgfr.github.io site shares one origin, so one localStorage: VitePress keeps the theme
-// under 'vitepress-theme-appearance', a key all its sites there share. skycmd keeps its own. The
+// VitePress keeps the theme under 'vitepress-theme-appearance', a key every VitePress site of an
+// origin shares, as at the old address of this one (maxgfr.github.io). skycmd keeps its own. The
 // first visit after the rename takes the old value over (left in place: other sites may use it).
 const APPEARANCE_KEY = 'skycmd:appearance'
 const SHARED_APPEARANCE_KEY = 'vitepress-theme-appearance'
 const readAppearance = `(()=>{try{let v=localStorage.getItem('${APPEARANCE_KEY}');if(v===null){v=localStorage.getItem('${SHARED_APPEARANCE_KEY}');if(v)localStorage.setItem('${APPEARANCE_KEY}',v)}return v}catch{return null}})()`
 
 export default defineConfig({
-  base: '/skycmd/',
+  base: '/',
   appearance: { storageKey: APPEARANCE_KEY },
   // The no-flash theme script VitePress inlines in every page reads the shared key: point it at ours.
   transformHtml: (html) =>
@@ -102,7 +102,7 @@ export default defineConfig({
   lastUpdated: false,
   sitemap: { hostname: SITE_URL },
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/skycmd/favicon.svg' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     ['meta', { name: 'theme-color', content: '#0ea5e9' }],
   ],
   transformPageData(pageData, { siteConfig }) {
